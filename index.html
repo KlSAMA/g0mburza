@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOMBURZA: Beyond Martyrdom</title>
+
+<style>
+
+.person {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.photo {
+  width: 90px;
+  height: 110px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.person p {
+  margin: 0;
+}
+
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #2b0000, #000);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+  color: white;
+  transition: background .5s, color .5s;
+}
+
+body.light {
+  background: radial-gradient(circle at top, #f5f5f5, #ddd);
+  color: #111;
+}
+
+/* INTRO */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  flex-direction: column;
+}
+
+/* RED DOOR */
+.door-frame {
+  width: 160px;
+  height: 280px;
+  border: 6px solid #550000;
+  background: #200000;
+  perspective: 800px;
+}
+
+.door {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #b00000, #700000);
+  transform-origin: left;
+  transition: transform 1.2s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.door::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: gold;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.door.open {
+  transform: rotateY(-110deg);
+}
+
+.enter-text {
+  margin-top: 20px;
+  opacity: .7;
+  letter-spacing: 1px;
+}
+
+/* SCENE */
+#scene {
+  display: none;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: min(92vw, 580px);
+  height: min(90vh, 720px);
+  background: linear-gradient(180deg, #fff, #f2f2f2);
+  color: #111;
+  border-radius: 26px;
+  padding: 26px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  display: flex;
+  flex-direction: column;
+  animation: pop .9s ease forwards;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: .95rem;
+  opacity: .7;
+  margin-bottom: 14px;
+}
+
+/* CONTENT */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.content p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.section {
+  background: #fff;
+  border-left: 5px solid #b00000;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 14px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,.15);
+}
+
+.candle {
+  width: 20px;
+  height: 40px;
+  background: #eee;
+  margin: 20px auto;
+  position: relative;
+  border-radius: 4px;
+}
+
+.flame {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: orange;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: flicker 1s infinite alternate;
+}
+
+@keyframes flicker {
+  from { opacity: .7; transform: translateX(-50%) scale(1); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.2); }
+}
+
+/* BUTTONS */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+button {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: white;
+}
+
+.backBtn { background: #555; }
+.homeBtn { background: #333; }
+.nextBtn { background: linear-gradient(135deg, #b00000, #ff3c3c); }
+.toggleBtn { background: #777; }
+
+/* SCROLLBAR */
+.content::-webkit-scrollbar { width: 6px; }
+.content::-webkit-scrollbar-thumb { background: #b00000; border-radius: 10px; }
+
+/* FLOATING SUBTITLES (like index.html) */
+.floatSubtitle {
+  position: absolute;
+  background: black;
+  color: #00ffcc;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: .9rem;
+  box-shadow: 0 0 15px #00ffcc;
+  animation: floatUp 3s ease forwards;
+  pointer-events: none;
+  z-index: 50;
+}
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(-20px); }
+}
+
+
+.photo img {
+  filter: grayscale(100%) contrast(1.1);
+}
+
+.photo img:hover {
+  transform: scale(1.05);
+  transition: transform .3s ease;
+}
+
+
+
+
+
+</style>
+</head>
+
+<body>
+
+
+<audio id="bgm" loop>
+  <source src="bay.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="door-frame">
+    <div class="door" onclick="openDoor(this)"></div>
+  </div>
+  <div class="enter-text">Enter the tribute</div>
+</div>
+
+<!-- MAIN -->
+<div id="scene">
+  <div class="card">
+    <h2 id="title"></h2>
+    <div class="subtitle" id="subtitle"></div>
+
+    <div class="content" id="content"></div>
+
+    <div class="controls">
+    
+      <button class="backBtn" onclick="back()">⬅ Back</button>
+      <button class="homeBtn" onclick="home()">🏠 Home</button>
+      <button class="toggleBtn" onclick="toggle()">🌗</button>
+      <button class="toggleBtn" onclick="subtitleSpam()">📜 Subtitles</button>
+      <button class="nextBtn" onclick="next()">➡</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const pages = [
+{
+  title: "GOMBURZA",
+  subtitle: "More than names in a textbook",
+  html: `
+    <p>
+      GOMBURZA stands for <b>Gómez, Burgos, at Zamora</b>—three Filipino priests whose execution in 1872
+      exposed the abuses of Spanish colonial rule and awakened Filipino nationalism.
+    </p>
+
+    <div class="section">
+      <p><b>Trivia:</b> Hindi sila rebelde na may armas. Ang tunay na kinatakutan ng Spain?
+      <i>Ideas.</i></p>
+    </div>
+
+    <div class="candle"><div class="flame"></div></div>
+  `
+},
+{
+  title: "Mariano Gómez",
+  subtitle: "The oldest, yet silenced",
+  html: `
+    <div class="person">
+  <div class="photo">
+    <img src="gomez.webp" alt="Mariano Gómez">
+  </div>
+  <p>
+    Mariano Gómez ay higit <b>70 taong gulang</b> nang bitayin.
+    Mahina na siya at halos di na makalakad—patunay na hindi lakas kundi simbolo ang target ng kolonyal na pamahalaan.
+  </p>
+</div>
+
+
+    <div class="section">
+      <p>
+        <b>Why it matters:</b> Ipinakita ng kanyang execution na kahit edad at kalagayan,
+        walang pinipiling patahimikin ang mapaniil na sistema.
+      </p>
+    </div>
+  `
+},
+{
+  title: "José Burgos",
+  subtitle: "The intellect they feared",
+  html: `
+    <div class="person">
+  <div class="photo">
+    <img src="burgos.jpg" alt="José Burgos">
+  </div>
+  <p>
+    Si José Burgos ay isang iskolar at aktibong tagapaglaban ng
+    <b>karapatan ng mga paring Pilipino</b> laban sa diskriminasyon ng mga paring Kastila.
+  </p>
+</div>
+
+
+    <div class="section">
+      <p>
+        <b>Trivia:</b> Siya ang pinaka-vocal sa tatlo—kaya siya rin ang
+        pinaka-nakakatakot para sa pamahalaan.
+      </p>
+    </div>
+  `
+},
+{
+  title: "Jacinto Zamora",
+  subtitle: "Wrong place, wrong time",
+  html: `
+    <div class="person">
+  <div class="photo">
+    <img src="zamora.webp" alt="Jacinto Zamora">
+  </div>
+  <p>
+    Si Jacinto Zamora ay <b>hindi aktibong rebolusyonaryo</b>.
+    Nadawit siya dahil sa maling interpretasyon sa isang paputok bilang senyales ng pag-aalsa.
+  </p>
+</div>
+
+
+    <div class="section">
+      <p>
+        <b>Why this is tragic:</b> Siya ang patunay na sa kolonyal na hustisya,
+        sapat na ang hinala para hatulan ka.
+      </p>
+    </div>
+  `
+},
+{
+  title: "Legacy",
+  subtitle: "Why we still remember them",
+  html: `
+    <p>
+      Ang pagkamatay ng GOMBURZA ang nagmulat kay <b>José Rizal</b>,
+      na kalauna’y naghandog ng <i>El Filibusterismo</i> sa kanilang alaala.
+    </p>
+
+    <div class="section">
+      <p>
+        <b>Exam-friendly line:</b> Kung walang GOMBURZA,
+        maaaring walang Rizal na rebolusyonaryo.
+      </p>
+    </div>
+
+    <div class="candle"><div class="flame"></div></div>
+  `
+}
+];
+
+let index = 0;
+
+function openDoor(door) {
+  door.classList.add("open");
+  document.getElementById("bgm").play();
+
+  setTimeout(() => {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("scene").style.display = "flex";
+    load();
+  }, 1200);
+}
+
+function load() {
+  document.getElementById("title").textContent = pages[index].title;
+  document.getElementById("subtitle").textContent = pages[index].subtitle;
+  document.getElementById("content").innerHTML = pages[index].html;
+}
+
+function next() {
+  index = (index + 1) % pages.length;
+  load();
+}
+
+function back() {
+  index = (index - 1 + pages.length) % pages.length;
+  load();
+}
+
+function home() {
+  index = 0;
+  document.getElementById("scene").style.display = "none";
+  document.getElementById("intro").style.display = "flex";
+  document.querySelector(".door").classList.remove("open");
+}
+
+function toggle() {
+  document.body.classList.toggle("light");
+}
+</script>
+
+<script>
+function subtitleSpam() {
+  const lines = [
+    "Unjust trial",
+    "Spanish authorities be like 👀",
+    "they were innocent",
+    "Colonial L",
+    "Ideas > guns",
+    "Nationalism unlocked",
+    "Wrong place, wrong century",
+    "Martyrdom"
+  ];
+
+  for (let i = 0; i < 7; i++) {
+    setTimeout(() => {
+      const s = document.createElement("div");
+      s.className = "floatSubtitle";
+      s.textContent = lines[Math.floor(Math.random() * lines.length)];
+      s.style.left = Math.random() * 60 + 20 + "%";
+      s.style.top = Math.random() * 60 + 20 + "%";
+      document.getElementById("scene").appendChild(s);
+      setTimeout(() => s.remove(), 3000);
+    }, i * 400);
+  }
+}
+</script>
+
+
+
+</body>
+</html>
